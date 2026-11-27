@@ -1,0 +1,91 @@
+{% extends "base_dashboard.html" %}
+
+
+<!-- ================= TOP NAV ================= -->
+
+{% block topnav %}
+
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+<a href="{% url 'view_bills' %}">My Bills</a>
+<a href="{% url 'payment_history' %}">Payments</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+{% block sidebar %}
+
+<h3>User Panel</h3>
+
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+
+<a href="{% url 'my_connections' %}">My Connections</a>
+
+<a href="{% url 'view_bills' %}">View Bills</a>
+
+<a href="{% url 'payment_history' %}">Payment History</a>
+
+<a href="{% url 'add_complaint' %}">Register Complaint</a>
+
+<a href="{% url 'my_complaints' %}">My Complaints</a>
+
+{% endblock %}
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+{% block content %}
+
+<h2>My Complaints</h2>
+
+<table class="admin-table">
+
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Date</th>
+    </tr>
+
+    {% for complaint in complaints %}
+
+    <tr>
+
+        <td>{{ complaint.title }}</td>
+
+        <td>{{ complaint.description }}</td>
+
+        <td>
+
+            {% if complaint.status == "Open" %}
+            <span class="unpaid">Open</span>
+
+            {% elif complaint.status == "In Progress" %}
+            <span style="color:orange;">In Progress</span>
+
+            {% else %}
+            <span class="paid">Resolved</span>
+
+            {% endif %}
+
+        </td>
+
+        <td>{{ complaint.created_at }}</td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="4">No complaints submitted</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

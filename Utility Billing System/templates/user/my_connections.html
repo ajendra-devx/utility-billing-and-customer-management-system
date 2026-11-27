@@ -1,0 +1,70 @@
+{% extends "base_dashboard.html" %}
+
+<!-- TOP NAV -->
+
+{% block topnav %}
+
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+<a href="{% url 'view_bills' %}">My Bills</a>
+<a href="{% url 'payment_history' %}">Payments</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+
+<!-- SIDEBAR -->
+
+{% block sidebar %}
+
+<h3>User Panel</h3>
+
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+
+<a href="{% url 'my_connections' %}">My Connections</a>
+
+<a href="{% url 'view_bills' %}">View Bills</a>
+
+<a href="{% url 'payment_history' %}">Payment History</a>
+
+{% endblock %}
+
+
+
+<!-- CONTENT -->
+
+{% block content %}
+
+<h2>My Connections</h2>
+
+<table class="admin-table">
+
+    <tr>
+        <th>Connection Type</th>
+        <th>Meter Number</th>
+        <th>Created Date</th>
+    </tr>
+
+    {% for conn in connections %}
+
+    <tr>
+
+        <td>{{ conn.connection_type|title }}</td>
+
+        <td>{{ conn.meter_number }}</td>
+
+        <td>{{ conn.created_at }}</td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="3">No connections available</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

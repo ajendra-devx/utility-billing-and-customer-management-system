@@ -1,0 +1,260 @@
+{% extends "base_dashboard.html" %}
+
+<!-- ================= TOP NAV ================= -->
+
+{% block topnav %}
+
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+<a href="{% url 'view_bills' %}">My Bills</a>
+<a href="{% url 'payment_history' %}">Payments</a>
+<a href="{% url 'my_connections' %}">Connections</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+<!-- ================= SIDEBAR ================= -->
+
+{% block sidebar %}
+
+<h3>User Panel</h3>
+
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+<a href="{% url 'my_connections' %}">My Connections</a>
+<a href="{% url 'view_bills' %}">View Bills</a>
+<a href="{% url 'payment_history' %}">Payment History</a>
+<a href="{% url 'add_complaint' %}">Register Complaint</a>
+<a href="{% url 'my_complaints' %}">My Complaints</a>
+
+{% endblock %}
+
+
+
+<!-- ================= CONTENT ================= -->
+
+{% block content %}
+
+<h2>User Dashboard</h2>
+
+
+<!-- ================= STAT CARDS ================= -->
+
+<div class="dashboard-grid">
+
+    <div class="stat-box">
+        <h3>Total Connections</h3>
+        <p>{{ total_connections }}</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>Total Bills</h3>
+        <p>{{ total_bills }}</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>Paid Bills</h3>
+        <p>{{ paid_bills }}</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>Pending Bills</h3>
+        <p>{{ pending_bills }}</p>
+    </div>
+
+</div>
+
+
+<br><br>
+
+
+<!-- ================= CHARTS SIDE BY SIDE ================= -->
+
+<div class="chart-row">
+
+    <!-- Bill Status -->
+    <div class="chart-box">
+        <h3>Bill Status</h3>
+        <canvas id="billChart"></canvas>
+    </div>
+
+    <!-- Consumption -->
+    <div class="chart-box">
+        <h3>Consumption Trend (Units)</h3>
+        <canvas id="consumptionChart"></canvas>
+    </div>
+
+</div>
+
+
+<br><br>
+
+
+<!-- ================= RECENT BILLS ================= -->
+
+<h3>Recent Bills</h3>
+
+<table class="admin-table">
+
+<tr>
+<th>Date</th>
+<th>Connection</th>
+<th>Units</th>
+<th>Total</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for bill in recent_bills %}
+
+<tr>
+
+<td>{{ bill.bill_date }}</td>
+
+<td>{{ bill.connection.connection_type|title }}</td>
+
+<td>{{ bill.units }}</td>
+
+<td>₹ {{ bill.total }}</td>
+
+<td>
+{% if bill.status == "Paid" %}
+<span class="paid">Paid</span>
+{% else %}
+<span class="unpaid">Unpaid</span>
+{% endif %}
+</td>
+
+<td>
+
+{% if bill.status == "Unpaid" %}
+<a href="{% url 'make_payment' bill.id %}">Pay</a>
+{% endif %}
+
+|
+
+<a href="{% url 'generate_invoice' bill.id %}">Invoice</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="6">No bills available</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+<br><br>
+
+
+<!-- ================= RECENT PAYMENTS ================= -->
+
+<h3>Recent Payments</h3>
+
+<table class="admin-table">
+
+<tr>
+<th>Date</th>
+<th>Connection</th>
+<th>Amount</th>
+</tr>
+
+{% for payment in recent_payments %}
+
+<tr>
+
+<td>{{ payment.payment_date }}</td>
+
+<td>{{ payment.bill.connection.connection_type|title }}</td>
+
+<td>₹ {{ payment.bill.total }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="3">No payments yet</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+
+<!-- ================= CHART JS ================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+// BILL STATUS CHART
+new Chart(document.getElementById('billChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Paid Bills', 'Pending Bills'],
+        datasets: [{
+            data: [{{ paid_bills }}, {{ pending_bills }}],
+            backgroundColor: ['#4CAF50', '#f44336']
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+
+// CONSUMPTION CHART
+new Chart(document.getElementById('consumptionChart'), {
+    type: 'line',
+    data: {
+        labels: {{ consumption_labels|safe }},
+        datasets: [{
+            label: 'Units Consumed',
+            data: {{ consumption_units|safe }},
+            borderColor: '#3b7ddd',
+            backgroundColor: 'rgba(59,125,221,0.2)',
+            tension: 0.3,
+            fill: true
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+</script>
+
+
+<!-- ================= STYLES ================= -->
+
+<style>
+
+.chart-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.chart-box {
+    flex: 1;
+    min-width: 400px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.chart-box canvas {
+    height: 300px !important;
+}
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base_dashboard.html" %}
+
+{% block topnav %}
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_staff' %}">Manage Staff</a>
+<a href="{% url 'admin_users' %}">Manage Users</a>
+<a href="{% url 'logout' %}">Logout</a>
+{% endblock %}
+
+{% block sidebar %}
+
+<h3>Admin Panel</h3>
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_users' %}">Customers</a>
+<a href="{% url 'admin_staff' %}">Staff</a>
+<a href="{% url 'admin_connections' %}">Connections</a>
+<a href="{% url 'admin_meter_readings' %}">Meter Readings</a>
+<a href="{% url 'admin_bills' %}">All Bills</a>
+<a href="{% url 'admin_generate_bill' %}">Generate Bill</a>
+<a href="{% url 'admin_tariff' %}">Tariffs</a>
+<a href="{% url 'admin_complaints' %}">Complaints</a>
+<a href="{% url 'admin_reports' %}">Reports</a>
+<a href="{% url 'overdue_bills' %}">Overdue Bills</a>
+<a href="{% url 'search' %}">Search</a>
+
+{% endblock %}
+
+{% block content %}
+
+<h2>Customer Complaints</h2>
+
+<table class="admin-table">
+
+<tr>
+<th>User</th>
+<th>Title</th>
+<th>Description</th>
+<th>Status</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+
+{% for c in complaints %}
+
+<tr>
+
+<td>{{ c.user.username }}</td>
+
+<td>{{ c.title }}</td>
+
+<td>{{ c.description }}</td>
+
+<td>{{ c.status }}</td>
+
+<td>{{ c.created_at }}</td>
+
+<td>
+
+<a href="{% url 'update_complaint' c.id %}">
+Update
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="6">No complaints submitted</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

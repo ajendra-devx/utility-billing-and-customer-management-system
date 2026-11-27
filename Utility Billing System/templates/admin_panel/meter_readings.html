@@ -1,0 +1,69 @@
+{% extends "base_dashboard.html" %}
+
+{% block topnav %}
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_staff' %}">Manage Staff</a>
+<a href="{% url 'admin_users' %}">Manage Users</a>
+<a href="{% url 'logout' %}">Logout</a>
+{% endblock %}
+
+{% block sidebar %}
+
+<h3>Admin Panel</h3>
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_users' %}">Customers</a>
+<a href="{% url 'admin_staff' %}">Staff</a>
+<a href="{% url 'admin_connections' %}">Connections</a>
+<a href="{% url 'admin_meter_readings' %}">Meter Readings</a>
+<a href="{% url 'admin_bills' %}">All Bills</a>
+<a href="{% url 'admin_generate_bill' %}">Generate Bill</a>
+<a href="{% url 'admin_tariff' %}">Tariffs</a>
+<a href="{% url 'admin_complaints' %}">Complaints</a>
+<a href="{% url 'admin_reports' %}">Reports</a>
+<a href="{% url 'overdue_bills' %}">Overdue Bills</a>
+<a href="{% url 'search' %}">Search</a>
+
+{% endblock %}
+
+{% block content %}
+
+<h2>Meter Readings</h2>
+
+<table class="admin-table">
+
+<tr>
+<th>User</th>
+<th>Connection</th>
+<th>Previous Reading</th>
+<th>Current Reading</th>
+<th>Date</th>
+</tr>
+
+{% for r in readings %}
+
+<tr>
+
+<td>{{ r.connection.user.username }}</td>
+
+<td>{{ r.connection.connection_type|title }}</td>
+
+<td>{{ r.previous_reading }}</td>
+
+<td>{{ r.current_reading }}</td>
+
+<td>{{ r.reading_date }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="5">No meter readings available</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

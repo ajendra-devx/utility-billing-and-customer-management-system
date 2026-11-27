@@ -1,0 +1,80 @@
+{% extends "base_dashboard.html" %}
+
+{% block content %}
+
+<h2>Search Results</h2>
+
+<!-- ================= BACK BUTTON ================= -->
+
+<div style="margin-bottom:15px;">
+
+    {% if request.session.admin_id %}
+        <a class="btn" href="{% url 'admin_dashboard' %}">⬅ Back to Admin Dashboard</a>
+
+    {% elif request.session.staff_id %}
+        <a class="btn" href="{% url 'staff_dashboard' %}">⬅ Back to Staff Dashboard</a>
+
+    {% elif request.session.user_id %}
+        <a class="btn" href="{% url 'user_dashboard' %}">⬅ Back to User Dashboard</a>
+    {% endif %}
+
+</div>
+
+<!-- ================= SEARCH FORM ================= -->
+
+<form method="GET">
+    <input type="text" name="q" placeholder="Search..." value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+<!-- ================= USERS ================= -->
+
+<h3>Users</h3>
+
+<table class="admin-table">
+<tr>
+<th>Username</th>
+<th>Email</th>
+<th>Phone</th>
+</tr>
+
+{% for u in users %}
+<tr>
+<td>{{ u.username }}</td>
+<td>{{ u.email }}</td>
+<td>{{ u.phone }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="3">No users found</td></tr>
+{% endfor %}
+</table>
+
+<br><br>
+
+<!-- ================= BILLS ================= -->
+
+<h3>Bills</h3>
+
+<table class="admin-table">
+<tr>
+<th>User</th>
+<th>Connection</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+
+{% for b in bills %}
+<tr>
+<td>{{ b.connection.user.username }}</td>
+<td>{{ b.connection.connection_type|title }}</td>
+<td>₹ {{ b.total }}</td>
+<td>{{ b.status }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="4">No bills found</td></tr>
+{% endfor %}
+</table>
+
+{% endblock %}

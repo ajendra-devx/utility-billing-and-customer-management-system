@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>User Login</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <!-- ================= BACKGROUND STYLE ================= -->
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url("{% static 'images/user-bg.png' %}") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Dark overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: -1;
+        }
+
+        /* Make content readable */
+        .dashboard-grid,
+        .chart-box,
+        .full-width-box {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        h2,
+        h3 {
+            color: #2c3e50;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="header">
+        Utility Company Customer Management System
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>User Login</h2>
+
+            {% if error %}
+            <p style="color:red;">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <label>Username</label>
+                <input type="text" name="username" required>
+
+                <label>Password</label>
+                <input type="password" name="password" required>
+
+                <br>
+
+                <div class="center-btn">
+                    <button type="submit">Login</button>
+                </div>
+
+            </form>
+
+            <br>
+
+            <div class="center-btn">
+
+                <a class="btn" href="{% url 'register' %}">
+                    User Registration
+                </a>
+
+            </div>
+
+            <br>
+
+            <div class="center-btn">
+
+                <a href="{% url 'forgot_password' %}">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+
+            <br>
+
+            <div class="center-btn">
+
+                <a href="{% url 'home' %}">Back to Home</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

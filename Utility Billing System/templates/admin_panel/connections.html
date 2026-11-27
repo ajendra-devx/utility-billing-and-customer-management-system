@@ -1,0 +1,61 @@
+{% extends "base_dashboard.html" %}
+
+{% block topnav %}
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_staff' %}">Manage Staff</a>
+<a href="{% url 'admin_users' %}">Manage Users</a>
+<a href="{% url 'logout' %}">Logout</a>
+{% endblock %}
+
+{% block sidebar %}
+
+<h3>Admin Panel</h3>
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_users' %}">Customers</a>
+<a href="{% url 'admin_staff' %}">Staff</a>
+<a href="{% url 'admin_connections' %}">Connections</a>
+<a href="{% url 'admin_meter_readings' %}">Meter Readings</a>
+<a href="{% url 'admin_bills' %}">All Bills</a>
+<a href="{% url 'admin_generate_bill' %}">Generate Bill</a>
+<a href="{% url 'admin_tariff' %}">Tariffs</a>
+<a href="{% url 'admin_complaints' %}">Complaints</a>
+<a href="{% url 'admin_reports' %}">Reports</a>
+<a href="{% url 'overdue_bills' %}">Overdue Bills</a>
+<a href="{% url 'search' %}">Search</a>
+
+{% endblock %}
+
+{% block content %}
+
+<h2>Connections</h2>
+
+<table class="admin-table">
+
+<tr>
+<th>User</th>
+<th>Connection Type</th>
+<th>Meter Number</th>
+<th>Created Date</th>
+</tr>
+
+{% for conn in connections %}
+
+<tr>
+<td>{{ conn.user.username }}</td>
+<td>{{ conn.connection_type|title }}</td>
+<td>{{ conn.meter_number }}</td>
+<td>{{ conn.created_at }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="4">No connections found</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

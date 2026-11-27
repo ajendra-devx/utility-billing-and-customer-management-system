@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Make Payment</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+
+<body>
+
+    <div class="header">
+        Utility Company Customer Management System
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>Make Payment</h2>
+
+            <p><strong>Total Amount:</strong> ₹ {{ bill.total }}</p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <p>Select Payment Mode:</p>
+
+                <div class="radio-group">
+
+                    <label class="radio-option">
+                        <input type="radio" name="payment_mode" value="Cash" required>
+                        Cash
+                    </label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="payment_mode" value="UPI">
+                        UPI
+                    </label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="payment_mode" value="Card">
+                        Card
+                    </label>
+
+                </div>
+
+                <br>
+
+                <button type="submit">
+                    Pay Now
+                </button>
+
+            </form>
+
+            <br>
+
+            <a class="btn" href="{% url 'view_bills' %}">
+                Back to Bills
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

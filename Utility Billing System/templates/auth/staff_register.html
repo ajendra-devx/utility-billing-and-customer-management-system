@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Staff Registration</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+
+<body>
+
+    <div class="header">
+        Utility Company Customer Management System
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>Staff Registration</h2>
+
+            <!-- SUCCESS MESSAGE -->
+            {% if success %}
+            <div class="alert success">
+                {{ success }}
+            </div>
+            {% endif %}
+
+            <!-- ERROR MESSAGE -->
+            {% if error %}
+            <div class="alert error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <label>Username</label>
+                <input type="text" name="username" required>
+
+                <label>Password</label>
+                <input type="password" name="password" required>
+
+                <label>Email</label>
+                <input type="email" name="email" required>
+
+                <label>Phone</label>
+                <input type="text" name="phone" maxlength="10" pattern="[0-9]{10}" required>
+
+                <label>Address</label>
+                <textarea name="address" required></textarea>
+
+                <label>Date of Birth</label>
+                <input type="date" name="dob" required>
+
+
+                <label>Gender</label>
+
+                <div class="connection-options">
+
+                    <label class="connection-item">
+                        <input type="radio" name="gender" value="Male" required>
+                        Male
+                    </label>
+
+                    <label class="connection-item">
+                        <input type="radio" name="gender" value="Female">
+                        Female
+                    </label>
+
+                </div>
+
+
+                <label>Qualification</label>
+
+                <div class="connection-options">
+
+                    <label class="connection-item">
+                        <input type="checkbox" name="qualification" value="Inter">
+                        Inter
+                    </label>
+
+                    <label class="connection-item">
+                        <input type="checkbox" name="qualification" value="Graduate">
+                        Graduate
+                    </label>
+
+                    <label class="connection-item">
+                        <input type="checkbox" name="qualification" value="Post Graduate">
+                        Post Graduate
+                    </label>
+
+                </div>
+
+                <br>
+
+                <div class="center-btn">
+                    <button type="submit">Register</button>
+                </div>
+
+            </form>
+
+            <br>
+
+            <div class="center-btn">
+                <a href="{% url 'staff_login' %}">
+                    Back to Staff Login
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

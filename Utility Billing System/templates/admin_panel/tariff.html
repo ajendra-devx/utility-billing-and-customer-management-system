@@ -1,0 +1,119 @@
+{% extends "base_dashboard.html" %}
+
+
+<!-- ================= TOP NAV ================= -->
+
+{% block topnav %}
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_staff' %}">Manage Staff</a>
+<a href="{% url 'admin_users' %}">Manage Users</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+{% block sidebar %}
+
+<h3>Admin Panel</h3>
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+
+<a href="{% url 'admin_users' %}">Customers</a>
+
+<a href="{% url 'admin_staff' %}">Staff</a>
+
+<a href="{% url 'admin_connections' %}">Connections</a>
+
+<a href="{% url 'admin_meter_readings' %}">Meter Readings</a>
+
+<a href="{% url 'admin_bills' %}">All Bills</a>
+
+<a href="{% url 'admin_generate_bill' %}">Generate Bill</a>
+
+<a href="{% url 'admin_tariff' %}">Tariffs</a>
+
+<a href="{% url 'admin_complaints' %}">Complaints</a>
+
+<a href="{% url 'admin_reports' %}">Reports</a>
+
+<a href="{% url 'overdue_bills' %}">Overdue Bills</a>
+
+<a href="{% url 'search' %}">Search</a>
+
+{% endblock %}
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+{% block content %}
+
+<h2>Tariff Management</h2>
+
+
+<div class="center-btn">
+
+    <a class="btn" href="{% url 'add_tariff' %}">
+        Add New Slab
+    </a>
+
+</div>
+
+
+<table class="admin-table">
+
+    <tr>
+        <th>Connection</th>
+        <th>Slab</th>
+        <th>Min Units</th>
+        <th>Max Units</th>
+        <th>Rate per Unit</th>
+        <th>Action</th>
+    </tr>
+
+
+    {% for tariff in tariffs %}
+
+    <tr>
+
+        <td>{{ tariff.connection_type|title }}</td>
+
+        <td>{{ tariff.slab_name }}</td>
+
+        <td>{{ tariff.min_units }}</td>
+
+        <td>{{ tariff.max_units }}</td>
+
+        <td>₹ {{ tariff.rate_per_unit }}</td>
+
+        <td>
+
+            <a class="edit-btn" href="{% url 'edit_tariff' tariff.id %}">Edit</a>
+
+            |
+
+            <a class="delete-btn" href="{% url 'delete_tariff' tariff.id %}">Delete</a>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="6">No tariff slabs defined</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+
+<br>
+
+
+{% endblock %}

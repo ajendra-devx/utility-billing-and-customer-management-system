@@ -1,0 +1,116 @@
+{% extends "base_dashboard.html" %}
+
+
+<!-- ================= TOP NAV ================= -->
+
+{% block topnav %}
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_staff' %}">Manage Staff</a>
+<a href="{% url 'admin_users' %}">Manage Users</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+{% block sidebar %}
+
+<h3>Admin Panel</h3>
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+
+<a href="{% url 'admin_users' %}">Customers</a>
+
+<a href="{% url 'admin_staff' %}">Staff</a>
+
+<a href="{% url 'admin_connections' %}">Connections</a>
+
+<a href="{% url 'admin_meter_readings' %}">Meter Readings</a>
+
+<a href="{% url 'admin_bills' %}">All Bills</a>
+
+<a href="{% url 'admin_generate_bill' %}">Generate Bill</a>
+
+<a href="{% url 'admin_tariff' %}">Tariffs</a>
+
+<a href="{% url 'admin_complaints' %}">Complaints</a>
+
+<a href="{% url 'admin_reports' %}">Reports</a>
+
+<a href="{% url 'overdue_bills' %}">Overdue Bills</a>
+
+<a href="{% url 'search' %}">Search</a>
+
+{% endblock %}
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+{% block content %}
+
+<h2>Add Tariff Slab</h2>
+
+
+<div class="dashboard-card">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Slab Name</label>
+        <input type="text" name="slab_name" required>
+
+
+        <label>Min Units</label>
+        <input type="number" name="min_units" required>
+
+
+        <label>Max Units</label>
+        <input type="number" name="max_units" required>
+
+
+        <label>Rate per Unit</label>
+        <input type="number" step="0.01" name="rate_per_unit" required>
+
+
+        <label>Connection Type</label>
+
+        <select name="connection_type" required>
+
+            <option value="">Select Connection</option>
+            <option value="electricity">Electricity</option>
+            <option value="water">Water</option>
+
+        </select>
+
+
+        <br>
+
+        <div class="center-btn">
+
+            <button type="submit">Create Slab</button>
+
+        </div>
+
+    </form>
+
+
+    <br>
+
+    <div class="center-btn">
+
+        <a class="btn" href="{% url 'admin_tariff' %}">
+
+            Back
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

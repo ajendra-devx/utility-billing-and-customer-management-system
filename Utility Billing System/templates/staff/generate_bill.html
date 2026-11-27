@@ -1,0 +1,107 @@
+{% extends "base_dashboard.html" %}
+
+<!-- ================= TOP NAV ================= -->
+
+{% block topnav %}
+
+<a href="{% url 'staff_dashboard' %}">Dashboard</a>
+<a href="{% url 'staff_customers' %}">Customers</a>
+<a href="{% url 'staff_connections' %}">Connections</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+{% block sidebar %}
+
+<h3>Staff Panel</h3>
+
+<a href="{% url 'staff_dashboard' %}">Dashboard</a>
+
+<a href="{% url 'staff_customers' %}">Customers</a>
+
+<a href="{% url 'staff_connections' %}">Connections</a>
+
+<a href="{% url 'staff_generate_bill' %}">Generate Bill</a>
+
+<a href="{% url 'staff_complaints' %}">Complaints</a>
+
+<a href="{% url 'staff_pending_bills' %}">Pending Bills</a>
+
+<a href="{% url 'staff_payments' %}">Payments</a>
+
+<a href="{% url 'staff_tariffs' %}">Tariffs</a>
+
+{% endblock %}
+
+
+
+<!-- ================= CONTENT ================= -->
+
+{% block content %}
+
+<h2>Generate Bill</h2>
+
+<div class="dashboard-card">
+
+
+    <!-- SUCCESS MESSAGE -->
+    {% if success %}
+    <div class="alert success">
+        {{ success }}
+    </div>
+    {% endif %}
+
+    <!-- ERROR MESSAGE -->
+    {% if error %}
+    <div class="alert error">
+        {{ error }}
+    </div>
+    {% endif %}
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <label>Select User & Connection</label>
+
+        <select name="connection" required>
+
+            <option value="">Select User</option>
+
+            {% for conn in connections %}
+
+            <option value="{{ conn.id }}">
+                {{ conn.user.username }} - {{ conn.connection_type|title }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <label>Current Meter Reading</label>
+
+        <input type="number" name="current_reading" required>
+
+
+        <br><br>
+
+        <div class="center-btn">
+
+            <button type="submit">
+                Generate Bill
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

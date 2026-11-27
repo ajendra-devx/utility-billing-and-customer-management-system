@@ -1,0 +1,389 @@
+{% extends "base_dashboard.html" %}
+
+
+<!-- ================= TOP NAV ================= -->
+
+{% block topnav %}
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_staff' %}">Manage Staff</a>
+<a href="{% url 'admin_users' %}">Manage Users</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+{% block sidebar %}
+
+<h3>Admin Panel</h3>
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+
+<a href="{% url 'admin_users' %}">Customers</a>
+
+<a href="{% url 'admin_staff' %}">Staff</a>
+
+<a href="{% url 'admin_connections' %}">Connections</a>
+
+<a href="{% url 'admin_meter_readings' %}">Meter Readings</a>
+
+<a href="{% url 'admin_bills' %}">All Bills</a>
+
+<a href="{% url 'admin_generate_bill' %}">Generate Bill</a>
+
+<a href="{% url 'admin_tariff' %}">Tariffs</a>
+
+<a href="{% url 'admin_complaints' %}">Complaints</a>
+
+<a href="{% url 'admin_reports' %}">Reports</a>
+
+<a href="{% url 'overdue_bills' %}">Overdue Bills</a>
+
+<a href="{% url 'search' %}">Search</a>
+
+{% endblock %}
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+
+<!-- ================= STAT CARDS ================= -->
+
+<div class="dashboard-grid">
+
+    <div class="stat-box">
+        <h3>Total Users</h3>
+        <p>{{ total_users }}</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>Total Bills</h3>
+        <p>{{ total_bills }}</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>Paid Bills</h3>
+        <p>{{ paid_bills }}</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>Pending Bills</h3>
+        <p>{{ unpaid_bills }}</p>
+    </div>
+
+</div>
+
+
+<br><br>
+
+
+<!-- ================= CHARTS ================= -->
+
+<div class="charts-container">
+
+    <div class="chart-box">
+        <h3>Bill Payment Status</h3>
+        <p class="chart-subtitle">Overall status of generated bills</p>
+        <canvas id="billChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <h3>Revenue Collection Overview</h3>
+        <p class="chart-subtitle">Collected revenue vs pending payments</p>
+        <canvas id="revenueChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <h3>Connection Type Distribution</h3>
+        <p class="chart-subtitle">Electricity vs Water connections</p>
+        <canvas id="connectionChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <h3>Monthly Billing Activity</h3>
+        <p class="chart-subtitle">Bills generated in last 6 months</p>
+        <canvas id="billingTrend"></canvas>
+    </div>
+
+</div>
+
+
+<br><br>
+
+<h2>Recent Activity</h2>
+
+
+<div class="dashboard-grid">
+
+    <!-- ================= RECENT USERS ================= -->
+
+    <div class="chart-box">
+
+        <h3>Recently Registered Users</h3>
+
+        <table class="admin-table">
+
+            <tr>
+                <th>Username</th>
+                <th>Email</th>
+            </tr>
+
+            {% for user in recent_users %}
+
+            <tr>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="2">No recent users</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+
+    <!-- ================= RECENT PAYMENTS ================= -->
+
+    <div class="chart-box">
+
+        <h3>Recent Payments</h3>
+
+        <table class="admin-table">
+
+            <tr>
+                <th>User</th>
+                <th>Amount</th>
+                <th>Date</th>
+            </tr>
+
+            {% for payment in recent_payments %}
+
+            <tr>
+
+                <td>{{ payment.bill.connection.user.username }}</td>
+
+                <td>₹ {{ payment.bill.total }}</td>
+
+                <td>{{ payment.payment_date }}</td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="3">No payments yet</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<br><br>
+
+
+<!-- ================= RECENT BILLS ================= -->
+
+<div class="full-width-box">
+
+    <h3>Recently Generated Bills</h3>
+
+    <table class="admin-table">
+
+        <tr>
+            <th>User</th>
+            <th>Connection</th>
+            <th>Units</th>
+            <th>Total</th>
+            <th>Status</th>
+        </tr>
+
+        {% for bill in recent_bills %}
+
+        <tr>
+
+            <td>{{ bill.connection.user.username }}</td>
+
+            <td>{{ bill.connection.connection_type|title }}</td>
+
+            <td>{{ bill.units }}</td>
+
+            <td>₹ {{ bill.total }}</td>
+
+            <td>
+
+                {% if bill.status == "Paid" %}
+
+                <span class="paid">Paid</span>
+
+                {% else %}
+
+                <span class="unpaid">Unpaid</span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="5">No recent bills</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+
+<br><br>
+
+
+<!-- ================= ALERTS ================= -->
+
+<div class="full-width-box">
+
+    <h3>System Alerts</h3>
+
+    <ul>
+
+        {% if alerts %}
+
+        {% for alert in alerts %}
+
+        <li style="color:red;font-weight:500;">⚠ {{ alert }}</li>
+
+        {% endfor %}
+
+        {% else %}
+
+        <li style="color:green;">✔ No system alerts</li>
+
+        {% endif %}
+
+    </ul>
+
+</div>
+
+
+
+<!-- ================= CHART JS ================= -->
+
+<script>
+
+    new Chart(document.getElementById("billChart"), {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: ["Paid Bills", "Pending Bills"],
+
+            datasets: [{
+
+                data: [{{ paid_bills }}, {{ unpaid_bills }}],
+
+        backgroundColor: ["#3b7ddd", "#95a5a6"]
+
+    }]
+
+}
+
+});
+
+
+
+    new Chart(document.getElementById("revenueChart"), {
+
+        type: "bar",
+
+        data: {
+
+            labels: ["Collected Revenue", "Pending Revenue"],
+
+            datasets: [{
+
+                data: [{{ total_revenue }}, {{ total_pending }}],
+
+        backgroundColor: ["#3b7ddd", "#95a5a6"]
+
+    }]
+
+}
+
+});
+
+
+
+    new Chart(document.getElementById("connectionChart"), {
+
+        type: "pie",
+
+        data: {
+
+            labels: ["Electricity", "Water"],
+
+            datasets: [{
+
+                data: [{{ electricity_connections }}, {{ water_connections }}],
+
+        backgroundColor: ["#3b7ddd", "#2ecc71"]
+
+    }]
+
+}
+
+});
+
+
+
+    new Chart(document.getElementById("billingTrend"), {
+
+        type: "line",
+
+        data: {
+
+            labels: {{ months| safe }},
+
+        datasets: [{
+
+            label: "Units Consumed",
+
+            data: {{ units| safe }},
+
+            borderColor: "#3b7ddd",
+
+            fill: false
+
+        }]
+
+    }
+
+});
+
+</script>
+
+
+{% endblock %}

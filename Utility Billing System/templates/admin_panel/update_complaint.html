@@ -1,0 +1,67 @@
+{% extends "base_dashboard.html" %}
+
+{% block topnav %}
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_staff' %}">Manage Staff</a>
+<a href="{% url 'admin_users' %}">Manage Users</a>
+<a href="{% url 'logout' %}">Logout</a>
+{% endblock %}
+
+{% block sidebar %}
+
+<h3>Admin Panel</h3>
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_users' %}">Customers</a>
+<a href="{% url 'admin_staff' %}">Staff</a>
+<a href="{% url 'admin_connections' %}">Connections</a>
+<a href="{% url 'admin_meter_readings' %}">Meter Readings</a>
+<a href="{% url 'admin_bills' %}">All Bills</a>
+<a href="{% url 'admin_generate_bill' %}">Generate Bill</a>
+<a href="{% url 'admin_tariff' %}">Tariffs</a>
+<a href="{% url 'admin_complaints' %}">Complaints</a>
+<a href="{% url 'admin_reports' %}">Reports</a>
+<a href="{% url 'overdue_bills' %}">Overdue Bills</a>
+<a href="{% url 'search' %}">Search</a>
+
+{% endblock %}
+
+{% block content %}
+
+<h2>Update Complaint Status</h2>
+
+<div class="card">
+
+<p><b>User:</b> {{ complaint.user.username }}</p>
+
+<p><b>Title:</b> {{ complaint.title }}</p>
+
+<p><b>Description:</b> {{ complaint.description }}</p>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Status</label>
+
+<select name="status">
+
+<option value="Open">Open</option>
+
+<option value="In Progress">In Progress</option>
+
+<option value="Resolved">Resolved</option>
+
+</select>
+
+<br><br>
+
+<button type="submit">
+Update Status
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

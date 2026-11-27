@@ -1,0 +1,64 @@
+{% extends "base_dashboard.html" %}
+
+{% block topnav %}
+
+<a href="{% url 'staff_dashboard' %}">Dashboard</a>
+<a href="{% url 'staff_customers' %}">Customers</a>
+<a href="{% url 'staff_connections' %}">Connections</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+{% block sidebar %}
+
+<h3>Staff Panel</h3>
+
+<a href="{% url 'staff_dashboard' %}">Dashboard</a>
+<a href="{% url 'staff_customers' %}">Customers</a>
+<a href="{% url 'staff_connections' %}">Connections</a>
+<a href="{% url 'staff_generate_bill' %}">Generate Bill</a>
+<a href="{% url 'staff_complaints' %}">Complaints</a>
+<a href="{% url 'staff_pending_bills' %}">Pending Bills</a>
+<a href="{% url 'staff_payments' %}">Payments</a>
+<a href="{% url 'staff_tariffs' %}">Tariffs</a>
+
+{% endblock %}
+
+{% block content %}
+
+<h2>Tariffs</h2>
+
+<table class="admin-table">
+
+<tr>
+<th>Connection Type</th>
+<th>Slab</th>
+<th>Min Units</th>
+<th>Max Units</th>
+<th>Rate</th>
+</tr>
+
+{% for tariff in tariffs %}
+
+<tr>
+
+<td>{{ tariff.connection_type|title }}</td>
+<td>{{ tariff.slab_name }}</td>
+<td>{{ tariff.min_units }}</td>
+<td>{{ tariff.max_units }}</td>
+<td>₹ {{ tariff.rate_per_unit }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="5">No tariff data</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base_dashboard.html" %}
+
+<!-- ================= TOP NAV ================= -->
+
+{% block topnav %}
+
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+<a href="{% url 'view_bills' %}">My Bills</a>
+<a href="{% url 'payment_history' %}">Payments</a>
+<a href="{% url 'my_connections' %}">Connections</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+<!-- ================= SIDEBAR ================= -->
+
+{% block sidebar %}
+
+<h3>User Panel</h3>
+
+<a href="{% url 'user_dashboard' %}">Dashboard</a>
+<a href="{% url 'my_connections' %}">My Connections</a>
+<a href="{% url 'view_bills' %}">View Bills</a>
+<a href="{% url 'payment_history' %}">Payment History</a>
+<a href="{% url 'add_complaint' %}">Register Complaint</a>
+<a href="{% url 'my_complaints' %}">My Complaints</a>
+
+{% endblock %}
+
+
+
+<!-- ================= CONTENT ================= -->
+
+{% block content %}
+
+<h2>Payment History</h2>
+
+{% if payments %}
+
+<table class="admin-table">
+
+    <tr>
+        <th>Bill Date</th>
+        <th>Connection</th>
+        <th>Total Amount</th>
+        <th>Payment Mode</th>
+        <th>Payment Date</th>
+        <th>Status</th>
+    </tr>
+
+    {% for payment in payments %}
+
+    <tr>
+
+        <td>{{ payment.bill.bill_date }}</td>
+
+        <td>{{ payment.bill.connection.connection_type|title }}</td>
+
+        <td>₹ {{ payment.bill.total|floatformat:2 }}</td>
+
+        <td>{{ payment.payment_mode }}</td>
+
+        <td>{{ payment.payment_date }}</td>
+
+        <td class="paid">
+            Paid
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>No payment records found.</p>
+
+{% endif %}
+
+{% endblock %}

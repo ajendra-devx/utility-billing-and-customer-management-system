@@ -1,0 +1,132 @@
+{% extends "base_dashboard.html" %}
+
+
+<!-- ================= TOP NAV ================= -->
+
+{% block topnav %}
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_staff' %}">Manage Staff</a>
+<a href="{% url 'admin_users' %}">Manage Users</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+{% block sidebar %}
+
+<h3>Admin Panel</h3>
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+
+<a href="{% url 'admin_users' %}">Customers</a>
+
+<a href="{% url 'admin_staff' %}">Staff</a>
+
+<a href="{% url 'admin_connections' %}">Connections</a>
+
+<a href="{% url 'admin_meter_readings' %}">Meter Readings</a>
+
+<a href="{% url 'admin_bills' %}">All Bills</a>
+
+<a href="{% url 'admin_generate_bill' %}">Generate Bill</a>
+
+<a href="{% url 'admin_tariff' %}">Tariffs</a>
+
+<a href="{% url 'admin_complaints' %}">Complaints</a>
+
+<a href="{% url 'admin_reports' %}">Reports</a>
+
+<a href="{% url 'overdue_bills' %}">Overdue Bills</a>
+
+<a href="{% url 'search' %}">Search</a>
+
+{% endblock %}
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+{% block content %}
+
+<h2>All Bills</h2>
+
+
+<table class="admin-table">
+
+    <tr>
+        <th>User</th>
+        <th>Connection</th>
+        <th>Date</th>
+        <th>Units</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+
+    {% for bill in bills %}
+
+    <tr>
+
+        <td>
+            {{ bill.connection.user.username }}
+        </td>
+
+        <td>
+            {{ bill.connection.connection_type|title }}
+        </td>
+
+        <td>
+            {{ bill.bill_date }}
+        </td>
+
+        <td>
+            {{ bill.units }}
+        </td>
+
+        <td>
+            ₹ {{ bill.total }}
+        </td>
+
+        <td>
+
+            {% if bill.status == "Paid" %}
+
+            <span class="paid">Paid</span>
+
+            {% else %}
+
+            <span class="unpaid">Unpaid</span>
+
+            {% endif %}
+
+        </td>
+
+        <td>
+
+            <a href="{% url 'edit_bill' bill.id %}">Edit</a> |
+
+            <a href="{% url 'delete_bill' bill.id %}">Delete</a>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="7">No bills available</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+
+<br>
+
+{% endblock %}

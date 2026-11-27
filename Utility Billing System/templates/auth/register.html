@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>User Registration</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+
+<body>
+
+    <div class="header">
+        Utility Company Customer Management System
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>User Registration</h2>
+
+            <!-- SUCCESS MESSAGE -->
+            {% if success %}
+            <div class="alert success">
+                {{ success }}
+            </div>
+            {% endif %}
+
+            <!-- ERROR MESSAGE -->
+            {% if error %}
+            <div class="alert error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <label>Username</label>
+                <input type="text" name="username" required>
+
+                <label>Password</label>
+                <input type="password" name="password" required>
+
+                <label>Email</label>
+                <input type="email" name="email" required>
+
+                <label>Phone</label>
+                <input type="text" name="phone" maxlength="10" pattern="[0-9]{10}" required>
+
+                <label>Address</label>
+                <textarea name="address" rows="3"></textarea>
+
+                <label>Gender</label>
+
+                <div class="connection-options">
+
+                    <label class="connection-item">
+                        <input type="radio" name="gender" value="Male" required>
+                        Male
+                    </label>
+
+                    <label class="connection-item">
+                        <input type="radio" name="gender" value="Female">
+                        Female
+                    </label>
+
+                </div>
+
+
+                <label>Date of Birth</label>
+
+                <input type="date" name="dob" required>
+
+
+                <label>Connections</label>
+
+                <div class="connection-options">
+
+                    <label class="connection-item">
+                        <input type="checkbox" name="connection_type" value="electricity">
+                        Electricity
+                    </label>
+
+                    <label class="connection-item">
+                        <input type="checkbox" name="connection_type" value="water">
+                        Water
+                    </label>
+
+                </div>
+
+                <label>Zone</label>
+                <select name="zone" required>
+                    <option value="Zone A">Zone A</option>
+                    <option value="Zone B">Zone B</option>
+                    <option value="Zone C">Zone C</option>
+                </select>
+
+                <button type="submit">
+                    Register
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,158 @@
+{% extends "base_dashboard.html" %}
+
+
+<!-- ================= TOP NAV ================= -->
+
+{% block topnav %}
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_staff' %}">Manage Staff</a>
+<a href="{% url 'admin_users' %}">Manage Users</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+{% block sidebar %}
+
+<h3>Admin Panel</h3>
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+
+<a href="{% url 'admin_users' %}">Customers</a>
+
+<a href="{% url 'admin_staff' %}">Staff</a>
+
+<a href="{% url 'admin_connections' %}">Connections</a>
+
+<a href="{% url 'admin_meter_readings' %}">Meter Readings</a>
+
+<a href="{% url 'admin_bills' %}">All Bills</a>
+
+<a href="{% url 'admin_generate_bill' %}">Generate Bill</a>
+
+<a href="{% url 'admin_tariff' %}">Tariffs</a>
+
+<a href="{% url 'admin_complaints' %}">Complaints</a>
+
+<a href="{% url 'admin_reports' %}">Reports</a>
+
+<a href="{% url 'overdue_bills' %}">Overdue Bills</a>
+
+<a href="{% url 'search' %}">Search</a>
+
+{% endblock %}
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+{% block content %}
+
+<h2>All Registered Users</h2>
+
+
+<table class="admin-table">
+
+    <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Connections</th>
+        <th>Address</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+
+    {% for user in users %}
+
+    <tr>
+
+        <td>{{ user.username }}</td>
+
+        <td>{{ user.email }}</td>
+
+        <td>{{ user.phone }}</td>
+
+        <td>
+
+            {% for conn in user.connection_set.all %}
+
+            {{ conn.connection_type|title }}{% if not forloop.last %}, {% endif %}
+
+            {% empty %}
+
+            No Connection
+
+            {% endfor %}
+
+        </td>
+
+        <td>{{ user.address }}</td>
+
+
+        <!-- STATUS -->
+
+        <td>
+
+            {% if user.is_approved %}
+
+            <span class="paid">Approved</span>
+
+            {% else %}
+
+            <span class="unpaid">Pending</span>
+
+            {% endif %}
+
+        </td>
+
+
+        <!-- ACTIONS -->
+
+        <td>
+
+            {% if not user.is_approved %}
+            <a href="{% url 'approve_user' user.id %}">Approve</a> |
+            <a href="{% url 'reject_user' user.id %}" onclick="return confirm('Reject this user?')">
+                Reject
+            </a> |
+            {% endif %}
+
+            {% if user.is_active_staff %}
+            <span class="paid">Active</span> |
+            <a href="{% url 'block_user' user.id %}">Block</a>
+            {% else %}
+            <span class="unpaid">Blocked</span> |
+            <a href="{% url 'activate_user' user.id %}">Activate</a>
+            {% endif %}
+
+            |
+
+            <a href="{% url 'delete_user' user.id %}" onclick="return confirm('Delete this user?')">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+
+    {% empty %}
+
+    <tr>
+        <td colspan="7">No users found</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+
+<br>
+
+{% endblock %}

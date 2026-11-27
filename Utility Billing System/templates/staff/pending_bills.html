@@ -1,0 +1,64 @@
+{% extends "base_dashboard.html" %}
+
+{% block topnav %}
+
+<a href="{% url 'staff_dashboard' %}">Dashboard</a>
+<a href="{% url 'staff_customers' %}">Customers</a>
+<a href="{% url 'staff_connections' %}">Connections</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+{% block sidebar %}
+
+<h3>Staff Panel</h3>
+
+<a href="{% url 'staff_dashboard' %}">Dashboard</a>
+<a href="{% url 'staff_customers' %}">Customers</a>
+<a href="{% url 'staff_connections' %}">Connections</a>
+<a href="{% url 'staff_generate_bill' %}">Generate Bill</a>
+<a href="{% url 'staff_complaints' %}">Complaints</a>
+<a href="{% url 'staff_pending_bills' %}">Pending Bills</a>
+<a href="{% url 'staff_payments' %}">Payments</a>
+<a href="{% url 'staff_tariffs' %}">Tariffs</a>
+
+{% endblock %}
+
+{% block content %}
+
+<h2>Pending Bills</h2>
+
+<table class="admin-table">
+
+<tr>
+<th>User</th>
+<th>Connection</th>
+<th>Units</th>
+<th>Total</th>
+<th>Due Date</th>
+</tr>
+
+{% for bill in bills %}
+
+<tr>
+
+<td>{{ bill.connection.user.username }}</td>
+<td>{{ bill.connection.connection_type|title }}</td>
+<td>{{ bill.units }}</td>
+<td>₹ {{ bill.total }}</td>
+<td>{{ bill.due_date }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="5">No pending bills</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

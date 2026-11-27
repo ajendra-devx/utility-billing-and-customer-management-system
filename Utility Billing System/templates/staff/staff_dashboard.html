@@ -1,0 +1,67 @@
+{% extends "base_dashboard.html" %}
+
+{% block topnav %}
+
+<a href="{% url 'staff_dashboard' %}">Dashboard</a>
+<a href="{% url 'staff_customers' %}">Customers</a>
+<a href="{% url 'staff_connections' %}">Connections</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+{% block sidebar %}
+
+<h3>Staff Panel</h3>
+
+<a href="{% url 'staff_dashboard' %}">Dashboard</a>
+<a href="{% url 'staff_customers' %}">Customers</a>
+<a href="{% url 'staff_connections' %}">Connections</a>
+<a href="{% url 'staff_generate_bill' %}">Generate Bill</a>
+<a href="{% url 'staff_complaints' %}">Complaints</a>
+<a href="{% url 'staff_pending_bills' %}">Pending Bills</a>
+<a href="{% url 'staff_payments' %}">Payments</a>
+<a href="{% url 'staff_tariffs' %}">Tariffs</a>
+
+{% endblock %}
+
+
+{% block content %}
+
+<h2>Staff Dashboard</h2>
+
+<div class="dashboard-grid">
+
+    <div class="stat-box">
+        <h3>Total Customers</h3>
+        <p>{{ total_users }}</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>Total Connections</h3>
+        <p>{{ total_connections }}</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>Total Bills</h3>
+        <p>{{ total_bills }}</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>Pending Bills</h3>
+        <p>{{ pending_bills }}</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>Open Complaints</h3>
+        <p>{{ open_complaints }}</p>
+    </div>
+
+    <div class="stat-box">
+        <h3>Resolved Complaints</h3>
+        <p>{{ resolved_complaints }}</p>
+    </div>
+
+</div>
+
+{% endblock %}

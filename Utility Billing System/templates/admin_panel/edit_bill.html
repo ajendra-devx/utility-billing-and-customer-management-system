@@ -1,0 +1,107 @@
+{% extends "base_dashboard.html" %}
+
+
+<!-- ================= TOP NAV ================= -->
+
+{% block topnav %}
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+<a href="{% url 'admin_staff' %}">Manage Staff</a>
+<a href="{% url 'admin_users' %}">Manage Users</a>
+<a href="{% url 'logout' %}">Logout</a>
+
+{% endblock %}
+
+
+
+<!-- ================= SIDEBAR ================= -->
+
+{% block sidebar %}
+
+<h3>Admin Panel</h3>
+
+<a href="{% url 'admin_dashboard' %}">Dashboard</a>
+
+<a href="{% url 'admin_users' %}">Customers</a>
+
+<a href="{% url 'admin_staff' %}">Staff</a>
+
+<a href="{% url 'admin_connections' %}">Connections</a>
+
+<a href="{% url 'admin_meter_readings' %}">Meter Readings</a>
+
+<a href="{% url 'admin_bills' %}">All Bills</a>
+
+<a href="{% url 'admin_generate_bill' %}">Generate Bill</a>
+
+<a href="{% url 'admin_tariff' %}">Tariffs</a>
+
+<a href="{% url 'admin_complaints' %}">Complaints</a>
+
+<a href="{% url 'admin_reports' %}">Reports</a>
+
+<a href="{% url 'overdue_bills' %}">Overdue Bills</a>
+
+<a href="{% url 'search' %}">Search</a>
+
+{% endblock %}
+
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+{% block content %}
+
+<h2>Edit Bill</h2>
+
+
+<div class="dashboard-card">
+
+    <p><b>User:</b> {{ bill.connection.user.username }}</p>
+
+    <p><b>Connection:</b> {{ bill.connection.connection_type|title }}</p>
+
+
+    {% if error %}
+
+    <p style="color:red;font-weight:bold;">
+        {{ error }}
+    </p>
+
+    {% endif %}
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Units</label>
+
+        <input type="number" name="units" value="{{ bill.units }}" required>
+
+        <br><br>
+
+        <div class="center-btn">
+
+            <button type="submit">Update Bill</button>
+
+        </div>
+
+    </form>
+
+
+    <br>
+
+    <div class="center-btn">
+
+        <a class="btn" href="{% url 'admin_bills' %}">
+
+            Back to Bills
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
